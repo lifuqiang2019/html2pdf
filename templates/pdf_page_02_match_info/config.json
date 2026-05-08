@@ -1,0 +1,55 @@
+{
+  "template_id": "pdf_page_02_match_info",
+  "template_name": "PDF 第2页 - 比赛信息",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第2页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "header_info",
+      "title": "头部信息",
+      "fields": [
+        {"key": "scoreline", "label": "比分标题", "type": "text"},
+        {"key": "subtitle", "label": "副标题", "type": "text"},
+        {"key": "page_number", "label": "页码", "type": "number"},
+        {"key": "timeline_title", "label": "时间轴标题", "type": "text"}
+      ]
+    },
+    {
+      "id": "home_team",
+      "title": "主队信息",
+      "fields": [
+        {"key": "home_team_name", "label": "主队名称", "type": "text"},
+        {"key": "home_lineup", "label": "主队首发", "type": "textarea"},
+        {"key": "home_bench", "label": "主队替补", "type": "textarea"},
+        {"key": "home_start_formation", "label": "主队开场阵型", "type": "text"},
+        {"key": "home_end_formation", "label": "主队终场阵型", "type": "text"}
+      ]
+    },
+    {
+      "id": "away_team",
+      "title": "客队信息",
+      "fields": [
+        {"key": "away_team_name", "label": "客队名称", "type": "text"},
+        {"key": "away_lineup", "label": "客队首发", "type": "textarea"},
+        {"key": "away_bench", "label": "客队替补", "type": "textarea"},
+        {"key": "away_start_formation", "label": "客队开场阵型", "type": "text"},
+        {"key": "away_end_formation", "label": "客队终场阵型", "type": "text"}
+      ]
+    },
+    {
+      "id": "visual_assets",
+      "title": "页面图片",
+      "type": "assets",
+      "fields": [
+        {"key": "timeline_image", "label": "时间轴图", "type": "image"},
+        {"key": "home_pitch_image", "label": "主队站位图", "type": "image"},
+        {"key": "away_pitch_image", "label": "客队站位图", "type": "image"},
+        {"key": "home_formation_start_image", "label": "主队开场阵型图", "type": "image"},
+        {"key": "home_formation_end_image", "label": "主队终场阵型图", "type": "image"},
+        {"key": "away_formation_start_image", "label": "客队开场阵型图", "type": "image"},
+        {"key": "away_formation_end_image", "label": "客队终场阵型图", "type": "image"}
+      ]
+    }
+  ]
+}

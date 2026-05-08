@@ -1,0 +1,32 @@
+# 项目文件结构说明
+
+## 核心文件（当前使用）
+```
+pdfToHtml/
+├── data/                          # 数据目录
+│   ├── *.xlsx                     # Excel数据文件
+│   └── svg/                       # SVG图表文件
+├── templates/                     # 模板目录
+│   └── teams/                     # 球队统计模板
+│       ├── generate.py            # 生成器脚本
+│       ├── stats.html             # HTML模板
+│       └── styles.css             # 样式文件
+└── output/                        # 输出目录
+    ├── *_teams.html               # HTML输出
+    └── *_teams.pdf                # PDF输出
+```
+
+## 归档文件（archive/）
+存放非核心但可能有用的文件：
+- 测试脚本
+- 参考文档
+- 旧版本文件
+- 调试输出
+
+## 使用说明
+1. 核心文件直接使用
+2. 需要参考文档或测试时，从 archive/ 取出
+3. 完成后可移回 archive/
+
+---
+*创建时间: 2025-05-08*

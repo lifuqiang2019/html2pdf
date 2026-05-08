@@ -1,0 +1,46 @@
+{
+  "template_id": "pdf_page_04_players_stats",
+  "template_name": "PDF 第4页 - 球员统计",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第4页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "header_info",
+      "title": "头部信息",
+      "fields": [
+        {"key": "scoreline", "label": "比分标题", "type": "text"},
+        {"key": "subtitle", "label": "副标题", "type": "text"},
+        {"key": "page_number", "label": "页码", "type": "number"}
+      ]
+    },
+    {
+      "id": "main_table",
+      "title": "Main statistics",
+      "fields": [
+        {"key": "main_statistics_table", "label": "表格数据 TSV", "type": "textarea"}
+      ]
+    },
+    {
+      "id": "challenges_table",
+      "title": "Challenges",
+      "fields": [
+        {"key": "challenges_table", "label": "表格数据 TSV", "type": "textarea"}
+      ]
+    },
+    {
+      "id": "attacks_table",
+      "title": "Playing in attacks",
+      "fields": [
+        {"key": "playing_in_attacks_table", "label": "表格数据 TSV", "type": "textarea"}
+      ]
+    },
+    {
+      "id": "passes_table",
+      "title": "Passes",
+      "fields": [
+        {"key": "passes_table", "label": "表格数据 TSV", "type": "textarea"}
+      ]
+    }
+  ]
+}

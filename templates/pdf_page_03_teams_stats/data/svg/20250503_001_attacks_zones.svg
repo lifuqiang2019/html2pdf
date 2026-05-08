@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90" viewBox="0 0 160 90">
+  <!-- 足球场背景 -->
+  <rect width="160" height="90" fill="#6b8e6b" rx="3"/>
+  
+  <!-- 边线 -->
+  <rect x="5" y="5" width="150" height="80" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1" rx="2"/>
+  
+  <!-- 中场线 -->
+  <line x1="80" y1="5" x2="80" y2="85" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+  
+  <!-- 中圈 -->
+  <circle cx="80" cy="45" r="15" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+  <circle cx="80" cy="45" r="2" fill="rgba(255,255,255,0.6)"/>
+  
+  <!-- 主队禁区 (左侧) -->
+  <rect x="5" y="25" width="20" height="40" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+  <rect x="5" y="35" width="8" height="20" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+  
+  <!-- 客队禁区 (右侧) -->
+  <rect x="135" y="25" width="20" height="40" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+  <rect x="147" y="35" width="8" height="20" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+  
+  <!-- 主队进攻箭头 (红色，指向右方) -->
+  <line x1="25" y1="20" x2="55" y2="20" stroke="#e74c3c" stroke-width="3" opacity="0.8"/>
+  <polygon points="55,17 62,20 55,23" fill="#e74c3c" opacity="0.8"/>
+  
+  <line x1="30" y1="35" x2="60" y2="35" stroke="#e74c3c" stroke-width="2.5" opacity="0.7"/>
+  <polygon points="60,32 66,35 60,38" fill="#e74c3c" opacity="0.7"/>
+  
+  <line x1="28" y1="50" x2="58" y2="50" stroke="#e74c3c" stroke-width="2" opacity="0.6"/>
+  <polygon points="58,47 64,50 58,53" fill="#e74c3c" opacity="0.6"/>
+  
+  <line x1="32" y1="65" x2="52" y2="65" stroke="#e74c3c" stroke-width="2" opacity="0.6"/>
+  <polygon points="52,62 58,65 52,68" fill="#e74c3c" opacity="0.6"/>
+  
+  <line x1="20" y1="75" x2="45" y2="75" stroke="#e74c3c" stroke-width="1.5" opacity="0.5"/>
+  <polygon points="45,72 50,75 45,78" fill="#e74c3c" opacity="0.5"/>
+  
+  <!-- 客队进攻箭头 (蓝色，指向左方) -->
+  <line x1="135" y1="15" x2="105" y2="15" stroke="#3498db" stroke-width="3" opacity="0.8"/>
+  <polygon points="105,12 98,15 105,18" fill="#3498db" opacity="0.8"/>
+  
+  <line x1="130" y1="30" x2="100" y2="30" stroke="#3498db" stroke-width="2.5" opacity="0.7"/>
+  <polygon points="100,27 94,30 100,33" fill="#3498db" opacity="0.7"/>
+  
+  <line x1="132" y1="45" x2="102" y2="45" stroke="#3498db" stroke-width="2" opacity="0.6"/>
+  <polygon points="102,42 96,45 102,48" fill="#3498db" opacity="0.6"/>
+  
+  <line x1="128" y1="60" x2="108" y2="60" stroke="#3498db" stroke-width="2" opacity="0.6"/>
+  <polygon points="108,57 102,60 108,63" fill="#3498db" opacity="0.6"/>
+  
+  <line x1="140" y1="70" x2="115" y2="70" stroke="#3498db" stroke-width="1.5" opacity="0.5"/>
+  <polygon points="115,67 110,70 115,73" fill="#3498db" opacity="0.5"/>
+  
+  <line x1="125" y1="80" x2="100" y2="80" stroke="#3498db" stroke-width="1.5" opacity="0.5"/>
+  <polygon points="100,77 95,80 100,83" fill="#3498db" opacity="0.5"/>
+  
+  <!-- 标题 -->
+  <text x="80" y="8" font-size="5" fill="white" text-anchor="middle" font-weight="bold">ATTACKS ZONES</text>
+</svg>

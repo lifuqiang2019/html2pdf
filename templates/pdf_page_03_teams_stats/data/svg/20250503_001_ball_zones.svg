@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80">
+  <!-- 足球场背景 -->
+  <rect width="160" height="80" fill="#4a7c59" rx="3"/>
+  
+  <!-- 中场线 -->
+  <line x1="80" y1="5" x2="80" y2="75" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  
+  <!-- 中圈 -->
+  <circle cx="80" cy="40" r="12" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+  
+  <!-- 主队区域 (左侧，红色) -->
+  <rect x="5" y="10" width="70" height="60" fill="#e74c3c" opacity="0.3" rx="2"/>
+  <text x="40" y="35" font-size="6" fill="white" text-anchor="middle" font-weight="bold">ZONE</text>
+  <text x="40" y="45" font-size="6" fill="white" text-anchor="middle" font-weight="bold">TOTTENHAM</text>
+  <text x="40" y="58" font-size="8" fill="white" text-anchor="middle" font-weight="bold">34%</text>
+  
+  <!-- 客队区域 (右侧，蓝色) -->
+  <rect x="85" y="10" width="70" height="60" fill="#3498db" opacity="0.3" rx="2"/>
+  <text x="120" y="35" font-size="6" fill="white" text-anchor="middle" font-weight="bold">ZONE</text>
+  <text x="120" y="45" font-size="6" fill="white" text-anchor="middle" font-weight="bold">ARSENAL</text>
+  <text x="120" y="58" font-size="8" fill="white" text-anchor="middle" font-weight="bold">17%</text>
+  
+  <!-- 中立区域 (中间) -->
+  <text x="80" y="72" font-size="5" fill="white" text-anchor="middle">NEUTRAL 47%</text>
+</svg>

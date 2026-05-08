@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>{{ match_name or template_title }}</title><style>{{ embedded_css }}</style></head>
+<body>
+<div class="page-shell">
+  <div class="page">
+    <div class="top-brand">
+      <div class="brand-logo">InStat<sup>®</sup></div>
+      <div class="brand-center"><div class="scoreline">{{ scoreline }}</div><div class="subtitle">{{ subtitle }}</div></div>
+      <div class="page-number">{{ page_number }}</div>
+    </div>
+    <div class="cards-grid">
+      {% for i in range(1, 13) %}
+      {% set key = 'card_%02d'|format(i) %}
+      <div class="player-card">
+        <div class="editable-asset" data-asset-key="{{ key }}">{{ [card_01, card_02, card_03, card_04, card_05, card_06, card_07, card_08, card_09, card_10, card_11, card_12][i-1] | safe }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="legend-wrap editable-asset" data-asset-key="legend_image">{{ legend_image | safe }}</div>
+  </div>
+</div>
+</body>
+</html>

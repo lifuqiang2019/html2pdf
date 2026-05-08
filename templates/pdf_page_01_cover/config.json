@@ -1,0 +1,42 @@
+{
+  "template_id": "pdf_page_01_cover",
+  "template_name": "PDF 第1页 - 封面",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第1页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "hero",
+      "title": "封面信息",
+      "fields": [
+        {"key": "report_label", "label": "报告标题", "type": "text"},
+        {"key": "match_display", "label": "比赛比分文案", "type": "text"},
+        {"key": "match_date", "label": "比赛日期", "type": "text"}
+      ]
+    },
+    {
+      "id": "toc_column_left",
+      "title": "左列目录",
+      "fields": [
+        {"key": "toc_left_title", "label": "左列标题", "type": "text"},
+        {"key": "toc_left_lines", "label": "左列内容", "type": "textarea"}
+      ]
+    },
+    {
+      "id": "toc_column_center",
+      "title": "中列目录",
+      "fields": [
+        {"key": "toc_center_title", "label": "中列标题", "type": "text"},
+        {"key": "toc_center_lines", "label": "中列内容", "type": "textarea"}
+      ]
+    },
+    {
+      "id": "toc_column_right",
+      "title": "右列目录",
+      "fields": [
+        {"key": "toc_right_title", "label": "右列标题", "type": "text"},
+        {"key": "toc_right_lines", "label": "右列内容", "type": "textarea"}
+      ]
+    }
+  ]
+}

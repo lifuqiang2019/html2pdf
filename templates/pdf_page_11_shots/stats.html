@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>{{ match_name or template_title }}</title><style>{{ embedded_css }}</style></head>
+<body>
+{% macro render_tsv_table(tsv, table_class='') %}
+{% if tsv %}
+{% set lines = tsv.split('\n') %}
+{% set headers = lines[0].split('\t') %}
+<table class="stats-table {{ table_class }}">
+  <thead><tr>{% for cell in headers %}<th>{{ cell }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for row in lines[1:] if row.strip() %}
+    {% set cells = row.split('\t') %}
+    <tr>{% for cell in cells %}<td>{{ cell }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endmacro %}
+<div class="page-shell">
+  <div class="page">
+    <div class="top-brand">
+      <div class="brand-logo">InStat<sup>®</sup></div>
+      <div class="brand-center"><div class="scoreline">{{ scoreline }}</div><div class="subtitle">{{ subtitle }}</div></div>
+      <div class="page-number">{{ page_number }}</div>
+    </div>
+    <div class="legend editable-asset" data-asset-key="legend_image">{{ legend_image | safe }}</div>
+    <div class="main-layout">
+      <div class="left-column">
+        <div class="asset shots-table">
+          <div class="table-title">Shots / on target</div>
+          {{ render_tsv_table(shots_table, 'simple') }}
+        </div>
+        <div class="asset zones">
+          <div class="table-title">Shots / on goal from zones</div>
+          {{ render_tsv_table(zones_chart, 'simple') }}
+        </div>
+      </div>
+      <div class="right-column">
+        <div class="pitches">
+          <div class="asset pitch editable-asset" data-asset-key="first_half_pitch">{{ first_half_pitch | safe }}</div>
+          <div class="asset pitch editable-asset" data-asset-key="second_half_pitch">{{ second_half_pitch | safe }}</div>
+        </div>
+        <div class="asset timeline editable-asset" data-asset-key="timeline_row">{{ timeline_row | safe }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

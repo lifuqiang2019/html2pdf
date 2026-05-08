@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "PT Sans Narrow", "Arial Narrow", Arial, sans-serif;
+    background: #fff;
+    color: #222;
+}
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+.page-shell {
+    width: 297mm;
+    height: 210mm;
+    overflow: hidden;
+    background: #f7f7f7;
+}
+
+.page {
+    position: relative;
+    width: 297mm;
+    height: 210mm;
+    padding: 20mm 18mm 14mm 18mm;
+    background: #f7f7f7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.brand-block {
+    width: 78mm;
+}
+
+.brand-logo {
+    color: #00924d;
+    font-size: 30mm;
+    font-weight: 800;
+    letter-spacing: -0.8mm;
+    line-height: 0.88;
+}
+
+.brand-logo sup {
+    font-size: 9mm;
+    vertical-align: top;
+    margin-left: 0.8mm;
+}
+
+.hero-copy {
+    margin-top: 14mm;
+}
+
+.report-label,
+.match-date {
+    font-size: 5.5mm;
+    letter-spacing: 0.5mm;
+}
+
+.match-display {
+    margin-top: 3mm;
+    margin-bottom: 5mm;
+    font-size: 7mm;
+    font-weight: 700;
+    letter-spacing: 0.2mm;
+}
+
+.dot-banner {
+    position: absolute;
+    top: 22mm;
+    right: 18mm;
+    width: 138mm;
+    height: 10mm;
+    background-image: radial-gradient(circle, #00924d 0.38mm, transparent 0.4mm);
+    background-size: 3.4mm 3.4mm;
+    background-position: 0 0;
+}
+
+.toc-grid {
+    position: absolute;
+    left: 18mm;
+    right: 18mm;
+    bottom: 14mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 10mm;
+}
+
+.toc-title {
+    margin-bottom: 4mm;
+    font-size: 4.6mm;
+    font-weight: 700;
+    letter-spacing: 0.8mm;
+}
+
+.toc-lines {
+    font-size: 3.7mm;
+    line-height: 1.65;
+    letter-spacing: 0.22mm;
+}
+
+.toc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8mm;
+    gap: 2mm;
+    align-items: end;
+    min-height: 7mm;
+    border-bottom: 0.12mm solid rgba(0, 0, 0, 0.08);
+}
+
+.toc-item {
+    font-weight: 400;
+}
+
+.toc-page {
+    text-align: right;
+}
+
+.toc-gap {
+    height: 7mm;
+}

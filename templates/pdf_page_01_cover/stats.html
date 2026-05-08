@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ match_name or template_title }}</title>
+    <style>
+    {{ embedded_css }}
+    </style>
+</head>
+<body>
+    {% macro render_toc_block(lines) %}
+    {% for raw_line in lines.split('\n') %}
+        {% if raw_line.strip() %}
+            {% set parts = raw_line.split('\t') %}
+            <div class="toc-row">
+                <span class="toc-item">{{ parts[0] }}</span>
+                <span class="toc-page">{{ parts[1] if parts|length > 1 else '' }}</span>
+            </div>
+        {% else %}
+            <div class="toc-gap"></div>
+        {% endif %}
+    {% endfor %}
+    {% endmacro %}
+
+    <div class="page-shell">
+        <div class="page">
+            <div class="brand-block">
+                <div class="brand-logo">InStat<sup>®</sup></div>
+                <div class="hero-copy">
+                    <div class="report-label">{{ report_label }}</div>
+                    <div class="match-display">{{ match_display }}</div>
+                    <div class="match-date">{{ match_date }}</div>
+                </div>
+            </div>
+
+            <div class="dot-banner"></div>
+
+            <div class="toc-grid">
+                <div class="toc-column">
+                    <div class="toc-title">{{ toc_left_title }}</div>
+                    <div class="toc-lines">{{ render_toc_block(toc_left_lines) }}</div>
+                </div>
+                <div class="toc-column">
+                    <div class="toc-title">{{ toc_center_title }}</div>
+                    <div class="toc-lines">{{ render_toc_block(toc_center_lines) }}</div>
+                </div>
+                <div class="toc-column">
+                    <div class="toc-title">{{ toc_right_title }}</div>
+                    <div class="toc-lines">{{ render_toc_block(toc_right_lines) }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "PT Sans Narrow", "Arial Narrow", Arial, sans-serif;
+    background: #f7f7f7;
+    color: #111;
+}
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+.page-shell {
+    width: 297mm;
+    height: 210mm;
+    overflow: hidden;
+    background: #f7f7f7;
+}
+
+.page {
+    position: relative;
+    width: 297mm;
+    height: 210mm;
+    padding: 6mm 11mm 8mm 11mm;
+    background: #f7f7f7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.top-brand {
+    position: relative;
+    height: 10mm;
+    border-bottom: 0.3mm solid #444;
+}
+
+.brand-logo {
+    position: absolute;
+    left: 0;
+    top: 0.4mm;
+    color: #00924d;
+    font-size: 8.5mm;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.brand-logo sup {
+    font-size: 3mm;
+    vertical-align: top;
+}
+
+.brand-center {
+    position: absolute;
+    left: 50%;
+    top: 0.2mm;
+    transform: translateX(-50%);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.scoreline {
+    font-size: 3mm;
+    font-weight: 700;
+    letter-spacing: 0.25mm;
+}
+
+.subtitle {
+    margin-top: 0.5mm;
+    font-size: 2mm;
+    letter-spacing: 0.45mm;
+}
+
+.page-number {
+    position: absolute;
+    right: 0;
+    top: 0.5mm;
+    font-size: 2.5mm;
+}
+
+.tables-grid {
+    display: grid;
+    grid-template-columns: 113mm 1fr;
+    gap: 13mm 7mm;
+    margin-top: 7mm;
+}
+
+.table-card {
+    background: transparent;
+}
+
+.table-main {
+    width: 113mm;
+}
+
+.table-challenges {
+    width: 177mm;
+}
+
+.table-attacks {
+    width: 113mm;
+}
+
+.table-passes {
+    width: 177mm;
+}
+
+.table-title {
+    font-size: 5.8mm;
+    font-weight: 700;
+    margin-bottom: 3mm;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 2.25mm;
+    line-height: 1.15;
+}
+
+.stats-table th,
+.stats-table td {
+    border-bottom: 0.18mm solid rgba(0, 0, 0, 0.16);
+    padding: 0.65mm 0.8mm;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stats-table th:first-child,
+.stats-table td:first-child {
+    text-align: left;
+}
+
+.stats-table thead th {
+    font-size: 1.8mm;
+    font-weight: 700;
+    color: #555;
+    text-transform: none;
+}
+
+.stats-table tbody td:first-child {
+    font-weight: 700;
+}
+
+.stats-table.compact th:first-child,
+.stats-table.compact td:first-child {
+    width: 24mm;
+}
+
+.stats-table.wide th:first-child,
+.stats-table.wide td:first-child {
+    width: 24mm;
+}

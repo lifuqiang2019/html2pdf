@@ -1,0 +1,404 @@
+/* ========== 球队统计模板 - 完整独立样式 ========== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "PT Sans Narrow", "Arial Narrow", Arial, sans-serif;
+    font-size: 6pt;
+    line-height: 1.1;
+    color: #000;
+    background: #fff;
+}
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+.page {
+    width: 297mm;
+    height: 210mm;
+    padding: 4mm 5mm 3mm 5mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* ========== 品牌栏 ========== */
+.top-brand {
+    margin-bottom: 1.5mm;
+    min-height: 9mm;
+}
+
+.top-brand-default {
+    position: relative;
+    height: 9mm;
+    border-bottom: 0.3mm solid #000;
+}
+
+.brand-logo-box {
+    position: absolute;
+    left: 1mm;
+    top: 0;
+    width: auto;
+    height: 9mm;
+    background: transparent;
+    color: #00a651;
+    font-weight: 800;
+    font-size: 14pt;
+    line-height: 9mm;
+    text-align: left;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 0 #00a651;
+}
+
+.brand-center-box {
+    position: absolute;
+    left: 38%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: auto;
+    background: transparent;
+    color: #000;
+    text-align: center;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.brand-match {
+    font-size: 6pt;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3mm;
+}
+
+.brand-page {
+    font-size: 4.5pt;
+    letter-spacing: 1px;
+    color: #333;
+}
+
+.brand-page-no {
+    position: absolute;
+    right: 2mm;
+    top: 0;
+    width: auto;
+    height: 9mm;
+    background: transparent;
+    font-size: 7pt;
+    text-align: right;
+    line-height: 9mm;
+    color: #666;
+}
+
+/* ========== 统计网格 ========== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2mm;
+    height: calc(210mm - 17mm);
+}
+
+.stats-section {
+    overflow: hidden;
+}
+
+.section-title {
+    font-size: 8.7pt;
+    font-weight: bold;
+    margin-top: 1.8mm;
+    margin-bottom: 5.4mm;
+    color: #000;
+    line-height: 1;
+}
+
+.section-title.section-next {
+    margin-top: 5.8mm;
+}
+
+/* ========== 统计表格 ========== */
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 0.15mm solid #d7d7d7;
+    margin-bottom: 2.5mm;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.stats-table th {
+    font-size: 6.8pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #666;
+    line-height: 1;
+    padding: 0.6mm 0 0.7mm 0;
+    border-bottom: 0.15mm solid #ccc;
+}
+
+.stats-table td {
+    font-size: 5.45pt;
+    padding: 0.22mm 0;
+}
+
+.stats-table .label {
+    text-align: left;
+    color: #333;
+    padding-right: 1.1mm;
+    max-width: 34mm;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stats-table .label.indent {
+    padding-left: 2.5mm;
+    color: #555;
+}
+
+.stats-table .home-value {
+    text-align: right;
+    font-weight: bold;
+    color: #000;
+    min-width: 8.6mm;
+}
+
+.stats-table .away-value {
+    text-align: left;
+    font-weight: bold;
+    color: #000;
+    min-width: 8.6mm;
+}
+
+.stats-table .separator {
+    width: 2mm;
+    text-align: center;
+    color: #999;
+    font-weight: normal;
+    font-size: 5pt;
+}
+
+.stats-table .percent {
+    text-align: right;
+    color: #888;
+    font-size: 4.9pt;
+    min-width: 5.8mm;
+    padding-left: 0.35mm;
+}
+
+.stats-table tr.bold-row td {
+    font-weight: bold;
+    color: #000;
+}
+
+.stats-table .spacer td {
+    height: 1.35mm;
+    padding: 0;
+    border-bottom: none;
+}
+
+/* ========== 图表 ========== */
+.chart-title {
+    font-size: 6.2pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 3.3mm 0 2.6mm 0;
+    color: #000;
+    line-height: 1;
+    letter-spacing: 0.7px;
+}
+
+.chart-container {
+    width: 100%;
+    margin-top: 0.8mm;
+    margin-bottom: 2.2mm;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    min-height: 8mm;
+    overflow: hidden;
+}
+
+.chart-container svg,
+.chart-container img,
+.chart-container .visual-asset {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.chart-container > * {
+    width: 100%;
+}
+
+.chart-timeline {
+    min-height: 17.5mm;
+}
+
+.chart-zone {
+    min-height: 20.5mm;
+}
+
+.chart-attacks {
+    min-height: 14mm;
+}
+
+/* ========== 区域统计 ========== */
+.zone-chart {
+    background: transparent;
+    padding: 1.1mm 0;
+    margin-bottom: 1.2mm;
+}
+
+.zone-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1mm;
+    font-size: 5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 0.7mm;
+    color: #333;
+    letter-spacing: 0.4px;
+}
+
+.zone-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1mm;
+    text-align: center;
+    margin-bottom: 0.3mm;
+}
+
+.zone-value {
+    font-size: 6.6pt;
+    font-weight: bold;
+    color: #000;
+}
+
+.zone-percent {
+    font-size: 4.8pt;
+    color: #888;
+}
+
+/* ========== Attacks双图表 ========== */
+.dual-attack-charts {
+    margin-top: 0.5mm;
+    margin-bottom: 1.8mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2mm;
+    align-items: start;
+}
+
+.attack-chart-col {
+    text-align: center;
+}
+
+.attack-chart-col .chart-label {
+    font-size: 5pt;
+    text-align: center;
+    margin-bottom: 0.8mm;
+    letter-spacing: 0.5px;
+}
+
+.attack-chart-col svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.attack-chart-col .visual-asset {
+    width: 100%;
+}
+
+/* ========== 辅助类 ========== */
+.block-gap {
+    margin-top: 2.5mm;
+}
+
+.col4-first-table-offset {
+    margin-top: 6.2mm;
+}
+
+.top-align-block {
+    height: 56mm;
+    overflow: hidden;
+}
+
+/* ========== SVG占位符 ========== */
+.visual-asset {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.visual-asset img,
+.visual-asset svg {
+    width: 100% !important;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.visual-asset-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 22mm;
+    border: 0.15mm dashed #d5d8dc;
+    border-radius: 1.2mm;
+    background: #f4f5f6;
+    color: #9aa0a6;
+    font-size: 5.2pt;
+    letter-spacing: 0.3px;
+    padding: 2.5mm;
+    text-align: center;
+}
+
+.chart-timeline .visual-asset-placeholder {
+    min-height: 17.5mm;
+}
+
+.chart-zone .visual-asset-placeholder {
+    min-height: 20.5mm;
+}
+
+.chart-attacks .visual-asset-placeholder {
+    min-height: 14mm;
+}
+
+.svg-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    border: 0.15mm solid #ddd;
+    border-radius: 1mm;
+    color: #999;
+    font-size: 5pt;
+    text-align: center;
+    padding: 2mm;
+}
+
+.svg-placeholder.no-data {
+    background: #e0e0e0;
+    color: #888;
+    font-style: italic;
+}

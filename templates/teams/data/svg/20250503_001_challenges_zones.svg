@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80">
+  <!-- 足球场背景 -->
+  <rect width="160" height="80" fill="#5d4e6d" rx="3"/>
+  
+  <!-- 中场线 -->
+  <line x1="80" y1="5" x2="80" y2="75" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+  
+  <!-- 主队区域 (左侧，红色) -->
+  <rect x="5" y="10" width="70" height="60" fill="#e74c3c" opacity="0.4" rx="2"/>
+  <text x="40" y="30" font-size="5" fill="white" text-anchor="middle" font-weight="bold">43—32</text>
+  <text x="40" y="45" font-size="7" fill="white" text-anchor="middle" font-weight="bold">57%</text>
+  <text x="40" y="55" font-size="5" fill="white" text-anchor="middle">—43%</text>
+  
+  <!-- 客队区域 (右侧，蓝色) -->
+  <rect x="85" y="10" width="70" height="60" fill="#3498db" opacity="0.4" rx="2"/>
+  <text x="120" y="30" font-size="5" fill="white" text-anchor="middle" font-weight="bold">7—4</text>
+  <text x="120" y="45" font-size="7" fill="white" text-anchor="middle" font-weight="bold">64%</text>
+  <text x="120" y="55" font-size="5" fill="white" text-anchor="middle">—36%</text>
+  
+  <!-- 中立区域 -->
+  <text x="80" y="72" font-size="4" fill="white" text-anchor="middle">23—35 | 40%—60%</text>
+</svg>

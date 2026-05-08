@@ -1,0 +1,79 @@
+{
+  "template_id": "pdf_page_11_shots",
+  "template_name": "PDF 第11页 - 射门",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第11页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "header_info",
+      "title": "头部信息",
+      "fields": [
+        {
+          "key": "scoreline",
+          "label": "比分标题",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "label": "副标题",
+          "type": "text"
+        },
+        {
+          "key": "page_number",
+          "label": "页码",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "shots_table_section",
+      "title": "Shots / on target",
+      "fields": [
+        {
+          "key": "shots_table",
+          "label": "表格 TSV",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "zones_table_section",
+      "title": "Shots / on goal from zones",
+      "fields": [
+        {
+          "key": "zones_chart",
+          "label": "区域表 TSV",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "页面图片",
+      "type": "assets",
+      "fields": [
+        {
+          "key": "legend_image",
+          "label": "图例",
+          "type": "image"
+        },
+        {
+          "key": "first_half_pitch",
+          "label": "上半场图",
+          "type": "image"
+        },
+        {
+          "key": "second_half_pitch",
+          "label": "下半场图",
+          "type": "image"
+        },
+        {
+          "key": "timeline_row",
+          "label": "底部时间轴",
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}

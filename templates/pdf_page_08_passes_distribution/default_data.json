@@ -1,0 +1,11 @@
+{
+  "template_title": "PDF 第8页 - 传球分布",
+  "match_name": "TOTTENHAM 2-0 ARSENAL",
+  "scoreline": "TOTTENHAM 2-0 ARSENAL",
+  "subtitle": "PASSES DISTRIBUTION - TOTTENHAM",
+  "page_number": 8,
+  "passes_distribution_table": "Player\tLloris\tReguilon\tDier\tAurier\tHojbjerg\tSissoko\tSon\tLo Celso\tBergwijn\tKane\tDavies\tTOTAL\nLloris\t-\t3\t2\t2\t-\t-\t-\t-\t1\t7\t-\t15\nReguilon\t2\t-\t6\t3\t1\t2\t5\t1\t1\t2\t1\t32\nDier\t4\t1\t-\t3\t5\t1\t3\t5\t2\t1\t-\t18\nAurier\t-\t5\t2\t-\t5\t4\t4\t2\t4\t3\t-\t25\nHojbjerg\t-\t8\t2\t2\t-\t3\t2\t6\t-\t4\t-\t32\nSissoko\t1\t8\t4\t1\t3\t-\t3\t1\t2\t-\t-\t23\nSon\t-\t1\t1\t-\t2\t2\t-\t2\t-\t5\t-\t13\nLo Celso\t1\t3\t1\t-\t6\t1\t4\t-\t1\t-\t2\t19\nBergwijn\t-\t2\t-\t1\t4\t1\t1\t2\t-\t3\t-\t12\nKane\t-\t-\t-\t1\t-\t-\t1\t2\t2\t-\t-\t9\nDavies\t-\t-\t-\t-\t1\t-\t-\t-\t-\t-\t-\t1\nTOTAL\t6\t17\t30\t17\t30\t17\t21\t25\t15\t26\t1\t217",
+  "key_passes_distribution_table": "Player\tLloris\tReguilon\tDier\tAurier\tHojbjerg\tSissoko\tSon\tLo Celso\tBergwijn\tKane\tDavies\tTOTAL\nLloris\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nReguilon\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nDier\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nAurier\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nHojbjerg\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nSissoko\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nSon\t-\t-\t-\t-\t-\t-\t-\t-\t-\t2\t-\t2\nLo Celso\t-\t-\t-\t-\t-\t-\t-\t-\t1\t-\t-\t1\nBergwijn\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nKane\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nDavies\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t0\nTOTAL\t0\t0\t0\t0\t0\t0\t0\t0\t1\t2\t0\t2",
+  "top5_combinations": "Rank\tFrom\tTo\tCount\n3\tSergio Reguilon\tDier\t13\n5\tHojbjerg\tDier\t13\n18\tLo Celso\tHojbjerg\t12\n17\tSissoko\tDier\t9\n18\tLo Celso\tDier\t8",
+  "pitch_image": "/static/page_templates/pdf_page_08_passes_distribution/pitch_image.png"
+}

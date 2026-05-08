@@ -1,0 +1,87 @@
+{
+  "template_id": "pdf_page_28_dangerous_attacks",
+  "template_name": "PDF 第28页 - 危险进攻",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第28页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "header_info",
+      "title": "头部信息",
+      "fields": [
+        {
+          "key": "scoreline",
+          "label": "比分标题",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "label": "副标题",
+          "type": "text"
+        },
+        {
+          "key": "page_number",
+          "label": "页码",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "进攻面板",
+      "type": "assets",
+      "fields": [
+        {
+          "key": "panel_01",
+          "label": "进攻面板01",
+          "type": "image"
+        },
+        {
+          "key": "panel_02",
+          "label": "进攻面板02",
+          "type": "image"
+        },
+        {
+          "key": "panel_03",
+          "label": "进攻面板03",
+          "type": "image"
+        },
+        {
+          "key": "panel_04",
+          "label": "进攻面板04",
+          "type": "image"
+        },
+        {
+          "key": "panel_05",
+          "label": "进攻面板05",
+          "type": "image"
+        },
+        {
+          "key": "panel_06",
+          "label": "进攻面板06",
+          "type": "image"
+        },
+        {
+          "key": "panel_07",
+          "label": "进攻面板07",
+          "type": "image"
+        },
+        {
+          "key": "panel_08",
+          "label": "进攻面板08",
+          "type": "image"
+        },
+        {
+          "key": "panel_09",
+          "label": "进攻面板09",
+          "type": "image"
+        },
+        {
+          "key": "panel_10",
+          "label": "进攻面板10",
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}

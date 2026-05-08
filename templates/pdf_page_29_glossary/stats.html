@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>{{ match_name or template_title }}</title><style>{{ embedded_css }}</style></head>
+<body>
+<div class="page-shell">
+  <div class="page">
+    <div class="top-brand">
+      <div class="brand-logo">InStat<sup>®</sup></div>
+      <div class="brand-center"><div class="scoreline">{{ scoreline }}</div><div class="subtitle">{{ subtitle }}</div></div>
+      <div class="page-number">{{ page_number }}</div>
+    </div>
+    <div class="columns">
+      <div class="glossary-column">
+        {% for block in column_1.split('\n\n') %}
+        {% set lines = block.split('\n') %}
+        <div class="glossary-block"><div class="glossary-title">{{ lines[0] }}</div><div class="glossary-body">{{ lines[1:] | join(' ') }}</div></div>
+        {% endfor %}
+      </div>
+      <div class="glossary-column">
+        {% for block in column_2.split('\n\n') %}
+        {% set lines = block.split('\n') %}
+        <div class="glossary-block"><div class="glossary-title">{{ lines[0] }}</div><div class="glossary-body">{{ lines[1:] | join(' ') }}</div></div>
+        {% endfor %}
+      </div>
+      <div class="glossary-column glossary-column-short">
+        {% for block in column_3.split('\n\n') %}
+        {% set lines = block.split('\n') %}
+        <div class="glossary-block"><div class="glossary-title">{{ lines[0] }}</div><div class="glossary-body">{{ lines[1:] | join(' ') }}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

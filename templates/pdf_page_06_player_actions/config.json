@@ -1,0 +1,102 @@
+{
+  "template_id": "pdf_page_06_player_actions",
+  "template_name": "PDF 第6页 - 球员动作",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第6页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "header_info",
+      "title": "头部信息",
+      "fields": [
+        {
+          "key": "scoreline",
+          "label": "比分标题",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "label": "副标题",
+          "type": "text"
+        },
+        {
+          "key": "page_number",
+          "label": "页码",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "页面图片",
+      "type": "assets",
+      "fields": [
+        {
+          "key": "card_01",
+          "label": "球员卡片01",
+          "type": "image"
+        },
+        {
+          "key": "card_02",
+          "label": "球员卡片02",
+          "type": "image"
+        },
+        {
+          "key": "card_03",
+          "label": "球员卡片03",
+          "type": "image"
+        },
+        {
+          "key": "card_04",
+          "label": "球员卡片04",
+          "type": "image"
+        },
+        {
+          "key": "card_05",
+          "label": "球员卡片05",
+          "type": "image"
+        },
+        {
+          "key": "card_06",
+          "label": "球员卡片06",
+          "type": "image"
+        },
+        {
+          "key": "card_07",
+          "label": "球员卡片07",
+          "type": "image"
+        },
+        {
+          "key": "card_08",
+          "label": "球员卡片08",
+          "type": "image"
+        },
+        {
+          "key": "card_09",
+          "label": "球员卡片09",
+          "type": "image"
+        },
+        {
+          "key": "card_10",
+          "label": "球员卡片10",
+          "type": "image"
+        },
+        {
+          "key": "card_11",
+          "label": "球员卡片11",
+          "type": "image"
+        },
+        {
+          "key": "card_12",
+          "label": "球员卡片12",
+          "type": "image"
+        },
+        {
+          "key": "legend_image",
+          "label": "底部图例",
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}

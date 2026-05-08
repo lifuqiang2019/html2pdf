@@ -1,0 +1,51 @@
+{
+  "template_id": "pdf_page_29_glossary",
+  "template_name": "PDF 第29页 - 术语说明",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第29页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "header_info",
+      "title": "头部信息",
+      "fields": [
+        {
+          "key": "scoreline",
+          "label": "比分标题",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "label": "副标题",
+          "type": "text"
+        },
+        {
+          "key": "page_number",
+          "label": "页码",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "title": "说明文案",
+      "fields": [
+        {
+          "key": "column_1",
+          "label": "左列文案",
+          "type": "textarea"
+        },
+        {
+          "key": "column_2",
+          "label": "中列文案",
+          "type": "textarea"
+        },
+        {
+          "key": "column_3",
+          "label": "右列文案",
+          "type": "textarea"
+        }
+      ]
+    }
+  ]
+}

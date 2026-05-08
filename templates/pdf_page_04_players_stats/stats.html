@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ match_name or template_title }}</title>
+    <style>
+    {{ embedded_css }}
+    </style>
+</head>
+<body>
+    {% macro render_tsv_table(tsv, table_class='') %}
+    {% if tsv %}
+        {% set lines = tsv.split('\n') %}
+        {% set headers = lines[0].split('\t') %}
+        <table class="stats-table {{ table_class }}">
+            <thead>
+                <tr>
+                    {% for cell in headers %}
+                    <th>{{ cell }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in lines[1:] if row.strip() %}
+                    {% set cells = row.split('\t') %}
+                    <tr>
+                        {% for cell in cells %}
+                        <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+    {% endmacro %}
+
+    <div class="page-shell">
+        <div class="page">
+            <div class="top-brand">
+                <div class="brand-logo">InStat<sup>®</sup></div>
+                <div class="brand-center">
+                    <div class="scoreline">{{ scoreline }}</div>
+                    <div class="subtitle">{{ subtitle }}</div>
+                </div>
+                <div class="page-number">{{ page_number }}</div>
+            </div>
+
+            <div class="tables-grid">
+                <div class="table-card table-main">
+                    <div class="table-title">Main statistics</div>
+                    {{ render_tsv_table(main_statistics_table, 'compact') }}
+                </div>
+                <div class="table-card table-challenges">
+                    <div class="table-title">Challenges</div>
+                    {{ render_tsv_table(challenges_table, 'wide') }}
+                </div>
+                <div class="table-card table-attacks">
+                    <div class="table-title">Playing in attacks</div>
+                    {{ render_tsv_table(playing_in_attacks_table, 'compact') }}
+                </div>
+                <div class="table-card table-passes">
+                    <div class="table-title">Passes</div>
+                    {{ render_tsv_table(passes_table, 'wide') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

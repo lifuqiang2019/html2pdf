@@ -1,0 +1,20 @@
+{
+  "template_title": "PDF 第6页 - 球员动作",
+  "match_name": "TOTTENHAM 2-0 ARSENAL",
+  "scoreline": "TOTTENHAM 2-0 ARSENAL",
+  "subtitle": "PLAYERS ACTIONS - TOTTENHAM",
+  "page_number": 6,
+  "legend_image": "/static/page_templates/pdf_page_06_player_actions/legend.png",
+  "card_01": "/static/page_templates/pdf_page_06_player_actions/card_01.png",
+  "card_02": "/static/page_templates/pdf_page_06_player_actions/card_02.png",
+  "card_03": "/static/page_templates/pdf_page_06_player_actions/card_03.png",
+  "card_04": "/static/page_templates/pdf_page_06_player_actions/card_04.png",
+  "card_05": "/static/page_templates/pdf_page_06_player_actions/card_05.png",
+  "card_06": "/static/page_templates/pdf_page_06_player_actions/card_06.png",
+  "card_07": "/static/page_templates/pdf_page_06_player_actions/card_07.png",
+  "card_08": "/static/page_templates/pdf_page_06_player_actions/card_08.png",
+  "card_09": "/static/page_templates/pdf_page_06_player_actions/card_09.png",
+  "card_10": "/static/page_templates/pdf_page_06_player_actions/card_10.png",
+  "card_11": "/static/page_templates/pdf_page_06_player_actions/card_11.png",
+  "card_12": "/static/page_templates/pdf_page_06_player_actions/card_12.png"
+}

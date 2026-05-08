@@ -1,0 +1,75 @@
+{
+  "template_id": "pdf_page_08_passes_distribution",
+  "template_name": "PDF 第8页 - 传球分布",
+  "version": "1.1.0",
+  "description": "球队比赛报告 PDF 第8页独立模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "header_info",
+      "title": "头部信息",
+      "fields": [
+        {
+          "key": "scoreline",
+          "label": "比分标题",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "label": "副标题",
+          "type": "text"
+        },
+        {
+          "key": "page_number",
+          "label": "页码",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "passes_distribution",
+      "title": "Passes distribution",
+      "fields": [
+        {
+          "key": "passes_distribution_table",
+          "label": "矩阵 TSV",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "key_passes_distribution",
+      "title": "Key passes distribution",
+      "fields": [
+        {
+          "key": "key_passes_distribution_table",
+          "label": "矩阵 TSV",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "top5_combinations_section",
+      "title": "Top-5 combinations",
+      "fields": [
+        {
+          "key": "top5_combinations",
+          "label": "组合表 TSV",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "pitch_asset",
+      "title": "右侧球场图",
+      "type": "assets",
+      "fields": [
+        {
+          "key": "pitch_image",
+          "label": "右侧球场图",
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Teams Stats - {{ match_name }}</title>
+    <style>
+    {{ embedded_css }}
+    </style>
+</head>
+<body>
+    {% set home_code = team_home[:3]|upper if team_home else 'HOME' %}
+    {% set away_code = team_away[:3]|upper if team_away else 'AWAY' %}
+    {% set visual_assets = {
+        'instat_index_timeline_svg': instat_index_timeline_svg,
+        'shots_timeline_svg': shots_timeline_svg,
+        'possession_timeline_svg': possession_timeline_svg,
+        'challenges_zones_svg': challenges_zones_svg,
+        'ball_in_zones_svg': ball_in_zones_svg,
+        'attacks_flanks_home_svg': attacks_flanks_home_svg,
+        'attacks_flanks_away_svg': attacks_flanks_away_svg
+    } %}
+
+    {% macro render_table_header(team_home, team_away) %}
+    <tr>
+        <th class="label"></th>
+        <th class="home-value">{{ team_home[:3]|upper }}</th>
+        <th class="separator"></th>
+        <th class="away-value">{{ team_away[:3]|upper }}</th>
+        <th class="percent"></th>
+    </tr>
+    {% endmacro %}
+
+    {% macro render_table_header_with_percent(team_home, team_away) %}
+    <tr>
+        <th class="label"></th>
+        <th class="home-value">{{ team_home[:3]|upper }}</th>
+        <th class="percent"></th>
+        <th class="separator"></th>
+        <th class="away-value">{{ team_away[:3]|upper }}</th>
+        <th class="percent"></th>
+    </tr>
+    {% endmacro %}
+
+    {% macro render_table_row(field, home_stats, away_stats, is_bold=false) %}
+    <tr{% if is_bold %} class="bold-row"{% endif %}>
+        <td class="label{% if field.indent %} indent{% endif %}">{{ field.label }}</td>
+        <td class="home-value">{{ home_stats.get(field.key, '') }}</td>
+        <td class="separator"></td>
+        <td class="away-value">{{ away_stats.get(field.key, '') }}</td>
+        <td></td>
+    </tr>
+    {% endmacro %}
+
+    {% macro render_table_row_with_percent(field, home_stats, away_stats, is_bold=false) %}
+    {% set percent_key = field.percent_key if field.percent_key is defined else field.key + '_percent' %}
+    <tr{% if is_bold %} class="bold-row"{% endif %}>
+        <td class="label{% if field.indent %} indent{% endif %}">{{ field.label }}</td>
+        <td class="home-value">{{ home_stats.get(field.key, '') }}</td>
+        <td class="percent">{{ home_stats.get(percent_key, '') }}</td>
+        <td class="separator"></td>
+        <td class="away-value">{{ away_stats.get(field.key, '') }}</td>
+        <td class="percent">{{ away_stats.get(percent_key, '') }}</td>
+    </tr>
+    {% endmacro %}
+
+    {% macro render_editable_asset(field_key, classes='') %}
+    <div class="chart-container {{ classes }} editable-asset" data-asset-key="{{ field_key }}">
+        {{ visual_assets[field_key] | safe }}
+    </div>
+    {% endmacro %}
+
+    {% set main_stats_top = [
+        {'key': 'instat_index', 'label': 'InStat Index'},
+        {'key': 'instat_index_1h', 'label': '1st half', 'indent': true},
+        {'key': 'instat_index_2h', 'label': '2nd half', 'indent': true}
+    ] %}
+    {% set main_stats_bottom = [
+        {'key': 'chances_converted', 'label': 'Chances / converted'},
+        {'key': 'goalkeeper_saves', 'label': 'Goalkeeper saves'},
+        {'key': 'fouls', 'label': 'Fouls'},
+        {'key': 'cards', 'label': 'Yellow / red cards'},
+        {'key': 'offsides', 'label': 'Offsides'},
+        {'key': 'corners', 'label': 'Corners'}
+    ] %}
+    {% set shots_top = [
+        {'key': 'shots_on_target', 'label': 'Shots / on target'},
+        {'key': 'shots_on_target_1h', 'label': '1st half', 'indent': true},
+        {'key': 'shots_on_target_2h', 'label': '2nd half', 'indent': true}
+    ] %}
+    {% set shots_bottom = [
+        {'key': 'shots_wide', 'label': 'Shots wide'},
+        {'key': 'blocked_shots', 'label': 'Blocked shots'},
+        {'key': 'shots_from_box', 'label': 'Shots from the box / on target'},
+        {'key': 'avg_shot_distance', 'label': 'Average distance to the goal, m.'},
+        {'key': 'xg', 'label': 'xG'}
+    ] %}
+    {% set possession_top = [
+        {'key': 'possession', 'label': 'Ball possession'},
+        {'key': 'possession_1h', 'label': '1st half', 'indent': true},
+        {'key': 'possession_2h', 'label': '2nd half', 'indent': true}
+    ] %}
+    {% set possession_mid_plain = [
+        {'key': 'possessions_quantity', 'label': 'Ball possessions, quantity'},
+        {'key': 'avg_possession_time', 'label': 'Average time of ball poss.'}
+    ] %}
+    {% set possession_mid_pct = [
+        {'key': 'entrances_opp_half', 'label': 'Entrances to the opposition half'},
+        {'key': 'entrances_final_third', 'label': 'Entrances to the final third'},
+        {'key': 'entrances_box', 'label': 'Entrance to the penalty box'}
+    ] %}
+    {% set challenges_top = [
+        {'key': 'challenges_won', 'label': 'Challenges / won'},
+        {'key': 'challenges_won_1h', 'label': '1st half', 'indent': true},
+        {'key': 'challenges_won_2h', 'label': '2nd half', 'indent': true},
+        {'key': 'defensive_challenges', 'label': 'Defensive challenges'},
+        {'key': 'attacking_challenges', 'label': 'Attacking challenges'}
+    ] %}
+    {% set challenges_bottom = [
+        {'key': 'air_challenges', 'label': 'Air challenges'},
+        {'key': 'ground_challenges', 'label': 'Ground challenges'},
+        {'key': 'dribbles', 'label': 'Dribbles / successful'},
+        {'key': 'tackles', 'label': 'Tackles / successful'},
+        {'key': 'interceptions', 'label': 'Interceptions / in opp. half'},
+        {'key': 'free_balls', 'label': 'Picking up free balls / in opp. half'}
+    ] %}
+    {% set passes_blocks = [
+        [
+            {'key': 'passes_accurate', 'label': 'Passes / accurate', 'bold': true},
+            {'key': 'key_passes', 'label': 'Key passes'}
+        ],
+        [
+            {'key': 'short_passes', 'label': 'Short passes, 0-10 m'},
+            {'key': 'medium_passes', 'label': 'Medium passes, 10-40 m'},
+            {'key': 'long_passes', 'label': 'Long passes'},
+            {'key': 'avg_pass_length', 'label': 'Avg. length of passes, m.', 'plain': true}
+        ],
+        [
+            {'key': 'passes_forward', 'label': 'Passes forward'},
+            {'key': 'passes_across', 'label': 'Passes across'},
+            {'key': 'passes_back', 'label': 'Passes back'}
+        ],
+        [
+            {'key': 'passes_open_play', 'label': 'Passes from open play'},
+            {'key': 'passes_set_pieces', 'label': 'Passes from set pieces'}
+        ],
+        [
+            {'key': 'passes_into_box', 'label': 'Passes into the penalty box'},
+            {'key': 'crosses', 'label': 'Crosses'},
+            {'key': 'passes_final_third', 'label': 'Passes into the final third of the pitch'}
+        ]
+    ] %}
+    {% set attacks_blocks = [
+        [
+            {'key': 'attacks_with_shots', 'label': 'Attacks / with shots', 'bold': true},
+            {'key': 'attacks_with_shots_1h', 'label': '1st half', 'indent': true},
+            {'key': 'attacks_with_shots_2h', 'label': '2nd half', 'indent': true}
+        ],
+        [
+            {'key': 'positional_attacks', 'label': 'Positional attacks'},
+            {'key': 'counter_attacks', 'label': 'Counter-attacks'},
+            {'key': 'set_pieces_attacks', 'label': 'Set pieces attacks'}
+        ],
+        [
+            {'key': 'corners_attacks', 'label': 'Corners'},
+            {'key': 'freekick_combinations', 'label': 'Free-kick combinations'},
+            {'key': 'freekick_shots', 'label': 'Free-kick shots', 'plain': true}
+        ]
+    ] %}
+    {% set zones_table = [
+        {'key': 'possession_own_third', 'label': 'Ball possession on own third'},
+        {'key': 'possession_central', 'label': 'Ball possession in central zone'},
+        {'key': 'possession_final_third', 'label': 'Ball possession on final third'}
+    ] %}
+    {% set possession_duration = [
+        {'key': 'possessions_open_play', 'label': 'Possessions from open play', 'plain': true},
+        {'key': 'possession_duration_0_10', 'label': 'Duration 0-10 sec', 'indent': true},
+        {'key': 'possession_duration_10_20', 'label': 'Duration 10-20 sec', 'indent': true},
+        {'key': 'possession_duration_20_45', 'label': 'Duration 20-45 sec', 'indent': true},
+        {'key': 'possession_duration_45_plus', 'label': 'Duration > 45 sec', 'indent': true}
+    ] %}
+    {% set lost_balls = [
+        {'key': 'lost_balls_own_half', 'label': 'Lost balls / in own half'},
+        {'key': 'lost_balls_own_half_1h', 'label': '1st half', 'indent': true},
+        {'key': 'lost_balls_own_half_2h', 'label': '2nd half', 'indent': true},
+        {'key': 'ball_recoveries_opp_half', 'label': 'Ball recoveries / in opp. half'},
+        {'key': 'ball_recoveries_opp_half_1h', 'label': '1st half', 'indent': true},
+        {'key': 'ball_recoveries_opp_half_2h', 'label': '2nd half', 'indent': true}
+    ] %}
+    {% set pressing = [
+        {'key': 'pressing_successful', 'label': 'Pressing / successful'},
+        {'key': 'pressing_successful_1h', 'label': '1st half', 'indent': true},
+        {'key': 'pressing_successful_2h', 'label': '2nd half', 'indent': true},
+        {'key': 'opponent_build_up', 'label': "Opponent's build up", 'plain': true},
+        {'key': 'no_pressing', 'label': 'No pressing'},
+        {'key': 'high_pressing', 'label': 'High pressing'},
+        {'key': 'low_pressing', 'label': 'Low pressing'}
+    ] %}
+
+    <div class="page">
+        <div class="top-brand">
+            <div class="top-brand-default">
+                <div class="brand-logo-box">InStat<sup style="font-size: 8pt; top: -2px;">®</sup></div>
+                <div class="brand-center-box">
+                    <div class="brand-match">{{ team_home }} {{ score_home }} - {{ score_away }} {{ team_away }}</div>
+                    <div class="brand-page">TEAMS STATS</div>
+                </div>
+                <div class="brand-page-no">{{ page_number }}</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stats-section">
+                <div class="top-align-block">
+                    <div class="section-title">Main statistics</div>
+                    <table class="stats-table">
+                        {{ render_table_header(team_home, team_away) }}
+                        {% for field in main_stats_top %}
+                        {{ render_table_row(field, home_stats, away_stats, loop.first) }}
+                        {% endfor %}
+                    </table>
+
+                    <div class="chart-title">INSTAT INDEX BY 15 MINUTES</div>
+                    {{ render_editable_asset('instat_index_timeline_svg', 'chart-timeline') }}
+
+                    <table class="stats-table">
+                        {% for field in main_stats_bottom %}
+                        {{ render_table_row(field, home_stats, away_stats) }}
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <div class="section-title section-next">Challenges</div>
+                <table class="stats-table">
+                    {{ render_table_header_with_percent(team_home, team_away) }}
+                    {% for field in challenges_top %}
+                    {{ render_table_row_with_percent(field, home_stats, away_stats, loop.first) }}
+                    {% endfor %}
+                </table>
+
+                <div class="chart-title">CHALLENGES WON IN ZONES</div>
+                <div class="zone-chart">
+                    <div class="zone-header">
+                        <span>ZONE {{ team_home|upper }}</span>
+                        <span>NEUTRAL ZONE</span>
+                        <span>ZONE {{ team_away|upper }}</span>
+                    </div>
+                    <div class="zone-row">
+                        <span class="zone-value">{{ home_stats.get('challenges_zone_home', '') }}</span>
+                        <span class="zone-value">{{ home_stats.get('challenges_zone_neutral', '') }}</span>
+                        <span class="zone-value">{{ home_stats.get('challenges_zone_away', '') }}</span>
+                    </div>
+                    <div class="zone-row">
+                        <span class="zone-percent">{{ home_stats.get('challenges_zone_home_percent', '') }}</span>
+                        <span class="zone-percent">{{ home_stats.get('challenges_zone_neutral_percent', '') }}</span>
+                        <span class="zone-percent">{{ home_stats.get('challenges_zone_away_percent', '') }}</span>
+                    </div>
+                </div>
+                {{ render_editable_asset('challenges_zones_svg', 'chart-zone') }}
+
+                <table class="stats-table">
+                    {% for field in challenges_bottom %}
+                        {% if loop.index == 3 or loop.index == 5 %}
+                        <tr class="spacer"><td colspan="6"></td></tr>
+                        {% endif %}
+                        {{ render_table_row_with_percent(field, home_stats, away_stats) }}
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="stats-section">
+                <div class="top-align-block">
+                    <div class="section-title">Shots</div>
+                    <table class="stats-table">
+                        {{ render_table_header(team_home, team_away) }}
+                        {% for field in shots_top %}
+                        {{ render_table_row(field, home_stats, away_stats, loop.first) }}
+                        {% endfor %}
+                    </table>
+
+                    <div class="chart-title">SHOTS BY 15 MINUTES</div>
+                    {{ render_editable_asset('shots_timeline_svg', 'chart-timeline') }}
+
+                    <table class="stats-table">
+                        {% for field in shots_bottom %}
+                            {% if loop.last %}
+                            <tr class="spacer"><td colspan="5"></td></tr>
+                            {% endif %}
+                            {{ render_table_row(field, home_stats, away_stats) }}
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <div class="section-title section-next">Passes</div>
+                <table class="stats-table">
+                    {{ render_table_header_with_percent(team_home, team_away) }}
+                    {% for block in passes_blocks %}
+                        {% if not loop.first %}
+                        <tr class="spacer"><td colspan="6"></td></tr>
+                        {% endif %}
+                        {% for field in block %}
+                            {% if field.plain is defined and field.plain %}
+                            <tr>
+                                <td class="label">{{ field.label }}</td>
+                                <td class="home-value">{{ home_stats.get(field.key, '') }}</td>
+                                <td></td>
+                                <td class="separator"></td>
+                                <td class="away-value">{{ away_stats.get(field.key, '') }}</td>
+                                <td></td>
+                            </tr>
+                            {% else %}
+                            {{ render_table_row_with_percent(field, home_stats, away_stats, field.bold if field.bold is defined else false) }}
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="stats-section">
+                <div class="top-align-block">
+                    <div class="section-title">Ball possession</div>
+                    <table class="stats-table">
+                        {{ render_table_header(team_home, team_away) }}
+                        {% for field in possession_top %}
+                        {{ render_table_row(field, home_stats, away_stats, loop.first) }}
+                        {% endfor %}
+                    </table>
+
+                    <div class="chart-title">BALL POSSESSION BY 15 MINUTES</div>
+                    {{ render_editable_asset('possession_timeline_svg', 'chart-timeline') }}
+
+                    <table class="stats-table">
+                        {% for field in possession_mid_plain %}
+                        {{ render_table_row(field, home_stats, away_stats) }}
+                        {% endfor %}
+                        <tr class="spacer"><td colspan="5"></td></tr>
+                        {% for field in possession_mid_pct %}
+                        {{ render_table_row_with_percent(field, home_stats, away_stats) }}
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <div class="section-title section-next">Attacks</div>
+                <table class="stats-table">
+                    {{ render_table_header_with_percent(team_home, team_away) }}
+                    {% for block in attacks_blocks %}
+                        {% if not loop.first %}
+                        <tr class="spacer"><td colspan="6"></td></tr>
+                        {% endif %}
+                        {% for field in block %}
+                            {% if field.plain is defined and field.plain %}
+                            <tr>
+                                <td class="label">{{ field.label }}</td>
+                                <td class="home-value">{{ home_stats.get(field.key, '') }}</td>
+                                <td></td>
+                                <td class="separator"></td>
+                                <td class="away-value">{{ away_stats.get(field.key, '') }}</td>
+                                <td></td>
+                            </tr>
+                            {% else %}
+                            {{ render_table_row_with_percent(field, home_stats, away_stats, field.bold if field.bold is defined else false) }}
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </table>
+
+                <div class="chart-title">OPEN PLAY ATTACKS / WITH SHOTS - FLANKS</div>
+                <div class="dual-attack-charts">
+                    <div class="attack-chart-col">
+                        <div class="chart-label">{{ team_home|upper }}</div>
+                        {{ render_editable_asset('attacks_flanks_home_svg', 'chart-attacks') }}
+                    </div>
+                    <div class="attack-chart-col">
+                        <div class="chart-label">{{ team_away|upper }}</div>
+                        {{ render_editable_asset('attacks_flanks_away_svg', 'chart-attacks') }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="top-align-block">
+                    <div class="block-gap col4-first-table-offset">
+                        <table class="stats-table">
+                            {{ render_table_header_with_percent(team_home, team_away) }}
+                            {% for field in zones_table %}
+                            {{ render_table_row_with_percent(field, home_stats, away_stats) }}
+                            {% endfor %}
+                        </table>
+                    </div>
+
+                    <div class="chart-title">BALL IN ZONES</div>
+                    {{ render_editable_asset('ball_in_zones_svg', 'chart-zone') }}
+
+                    <table class="stats-table">
+                        {% for field in possession_duration %}
+                            {% if loop.first %}
+                            <tr class="bold-row">
+                                <td class="label">{{ field.label }}</td>
+                                <td class="home-value">{{ home_stats.get(field.key, '') }}</td>
+                                <td></td>
+                                <td class="separator"></td>
+                                <td class="away-value">{{ away_stats.get(field.key, '') }}</td>
+                                <td></td>
+                            </tr>
+                            {% else %}
+                            {{ render_table_row_with_percent(field, home_stats, away_stats) }}
+                            {% endif %}
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <div class="section-title section-next">Lost balls. Recovered balls</div>
+                <table class="stats-table">
+                    {{ render_table_header(team_home, team_away) }}
+                    {% for field in lost_balls %}
+                        {% if loop.index == 4 %}
+                        <tr class="spacer"><td colspan="5"></td></tr>
+                        {% endif %}
+                        {{ render_table_row(field, home_stats, away_stats, loop.first or loop.index == 4) }}
+                    {% endfor %}
+                </table>
+
+                <div class="section-title section-next">Pressing</div>
+                <table class="stats-table">
+                    {{ render_table_header_with_percent(team_home, team_away) }}
+                    {% for field in pressing %}
+                        {% if loop.index == 4 %}
+                        <tr class="spacer"><td colspan="6"></td></tr>
+                        {% endif %}
+                        {% if field.plain is defined and field.plain %}
+                        <tr class="bold-row">
+                            <td class="label">{{ field.label }}</td>
+                            <td class="home-value">{{ home_stats.get(field.key, '') }}</td>
+                            <td></td>
+                            <td class="separator"></td>
+                            <td class="away-value">{{ away_stats.get(field.key, '') }}</td>
+                            <td></td>
+                        </tr>
+                        {% else %}
+                        {{ render_table_row_with_percent(field, home_stats, away_stats, loop.first) }}
+                        {% endif %}
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

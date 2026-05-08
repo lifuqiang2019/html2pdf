@@ -1,0 +1,201 @@
+{
+  "template_id": "teams",
+  "template_name": "球队统计报告",
+  "version": "1.1.0",
+  "description": "InStat 足球比赛球队统计数据报告模板",
+  "status": "active",
+  "sections": [
+    {
+      "id": "match_info",
+      "title": "比赛信息",
+      "fields": [
+        {"key": "match_name", "label": "比赛名称", "type": "text", "required": true},
+        {"key": "team_home", "label": "主队", "type": "text", "required": true},
+        {"key": "team_away", "label": "客队", "type": "text", "required": true},
+        {"key": "score_home", "label": "主队得分", "type": "number"},
+        {"key": "score_away", "label": "客队得分", "type": "number"},
+        {"key": "page_number", "label": "页码", "type": "number"}
+      ]
+    },
+    {
+      "id": "visual_assets",
+      "title": "图片配置",
+      "type": "assets",
+      "fields": [
+        {"key": "instat_index_timeline_svg", "label": "InStat Index 图", "type": "image"},
+        {"key": "shots_timeline_svg", "label": "Shots 图", "type": "image"},
+        {"key": "possession_timeline_svg", "label": "Ball possession 图", "type": "image"},
+        {"key": "challenges_zones_svg", "label": "Challenges 分区图", "type": "image"},
+        {"key": "ball_in_zones_svg", "label": "Ball in zones 图", "type": "image"},
+        {"key": "attacks_flanks_home_svg", "label": "主队侧翼进攻图", "type": "image"},
+        {"key": "attacks_flanks_away_svg", "label": "客队侧翼进攻图", "type": "image"}
+      ]
+    },
+    {
+      "id": "main_statistics",
+      "title": "Main statistics",
+      "grouped": true,
+      "fields": [
+        {"key": "instat_index", "label": "InStat Index", "type": "text"},
+        {"key": "instat_index_1h", "label": "1st half", "type": "text", "indent": true},
+        {"key": "instat_index_2h", "label": "2nd half", "type": "text", "indent": true},
+        {"key": "chances_converted", "label": "Chances / converted", "type": "text"},
+        {"key": "goalkeeper_saves", "label": "Goalkeeper saves", "type": "text"},
+        {"key": "fouls", "label": "Fouls", "type": "text"},
+        {"key": "cards", "label": "Yellow / red cards", "type": "text"},
+        {"key": "offsides", "label": "Offsides", "type": "text"},
+        {"key": "corners", "label": "Corners", "type": "text"}
+      ]
+    },
+    {
+      "id": "shots",
+      "title": "Shots",
+      "grouped": true,
+      "fields": [
+        {"key": "shots_on_target", "label": "Shots / on target", "type": "text"},
+        {"key": "shots_on_target_1h", "label": "1st half", "type": "text", "indent": true},
+        {"key": "shots_on_target_2h", "label": "2nd half", "type": "text", "indent": true},
+        {"key": "shots_wide", "label": "Shots wide", "type": "text"},
+        {"key": "blocked_shots", "label": "Blocked shots", "type": "text"},
+        {"key": "shots_from_box", "label": "Shots from the box / on target", "type": "text"},
+        {"key": "avg_shot_distance", "label": "Average distance to the goal, m.", "type": "text"},
+        {"key": "xg", "label": "xG", "type": "text"}
+      ]
+    },
+    {
+      "id": "ball_possession",
+      "title": "Ball possession",
+      "grouped": true,
+      "fields": [
+        {"key": "possession", "label": "Ball possession", "type": "text"},
+        {"key": "possession_1h", "label": "1st half", "type": "text", "indent": true},
+        {"key": "possession_2h", "label": "2nd half", "type": "text", "indent": true},
+        {"key": "possessions_quantity", "label": "Ball possessions, quantity", "type": "text"},
+        {"key": "avg_possession_time", "label": "Average time of ball poss.", "type": "text"},
+        {"key": "entrances_opp_half", "label": "Entrances to the opposition half", "type": "text", "has_percent": true},
+        {"key": "entrances_final_third", "label": "Entrances to the final third", "type": "text", "has_percent": true},
+        {"key": "entrances_box", "label": "Entrance to the penalty box", "type": "text", "has_percent": true}
+      ]
+    },
+    {
+      "id": "challenges",
+      "title": "Challenges",
+      "grouped": true,
+      "fields": [
+        {"key": "challenges_won", "label": "Challenges / won", "type": "text", "has_percent": true},
+        {"key": "challenges_won_1h", "label": "1st half", "type": "text", "indent": true, "has_percent": true},
+        {"key": "challenges_won_2h", "label": "2nd half", "type": "text", "indent": true, "has_percent": true},
+        {"key": "defensive_challenges", "label": "Defensive challenges", "type": "text", "has_percent": true},
+        {"key": "attacking_challenges", "label": "Attacking challenges", "type": "text", "has_percent": true},
+        {"key": "air_challenges", "label": "Air challenges", "type": "text", "has_percent": true},
+        {"key": "ground_challenges", "label": "Ground challenges", "type": "text", "has_percent": true},
+        {"key": "dribbles", "label": "Dribbles / successful", "type": "text", "has_percent": true},
+        {"key": "tackles", "label": "Tackles / successful", "type": "text", "has_percent": true},
+        {"key": "interceptions", "label": "Interceptions / in opp. half", "type": "text", "has_percent": true},
+        {"key": "free_balls", "label": "Picking up free balls / in opp. half", "type": "text", "has_percent": true}
+      ]
+    },
+    {
+      "id": "passes",
+      "title": "Passes",
+      "grouped": true,
+      "fields": [
+        {"key": "passes_accurate", "label": "Passes / accurate", "type": "text", "has_percent": true},
+        {"key": "key_passes", "label": "Key passes", "type": "text", "has_percent": true},
+        {"key": "short_passes", "label": "Short passes, 0-10 m", "type": "text", "has_percent": true},
+        {"key": "medium_passes", "label": "Medium passes, 10-40 m", "type": "text", "has_percent": true},
+        {"key": "long_passes", "label": "Long passes", "type": "text", "has_percent": true},
+        {"key": "avg_pass_length", "label": "Average pass length, m.", "type": "text"},
+        {"key": "passes_forward", "label": "Passes forward", "type": "text", "has_percent": true},
+        {"key": "passes_across", "label": "Passes across", "type": "text", "has_percent": true},
+        {"key": "passes_back", "label": "Passes back", "type": "text", "has_percent": true},
+        {"key": "passes_open_play", "label": "Passes from open play", "type": "text", "has_percent": true},
+        {"key": "passes_set_pieces", "label": "Passes from set pieces", "type": "text", "has_percent": true},
+        {"key": "passes_into_box", "label": "Passes into the penalty box", "type": "text", "has_percent": true},
+        {"key": "crosses", "label": "Crosses", "type": "text", "has_percent": true},
+        {"key": "passes_final_third", "label": "Passes into the final third of the pitch", "type": "text", "has_percent": true}
+      ]
+    },
+    {
+      "id": "attacks",
+      "title": "Attacks",
+      "grouped": true,
+      "fields": [
+        {"key": "attacks_with_shots", "label": "Attacks / with shots", "type": "text", "has_percent": true},
+        {"key": "attacks_with_shots_1h", "label": "1st half", "type": "text", "indent": true, "has_percent": true},
+        {"key": "attacks_with_shots_2h", "label": "2nd half", "type": "text", "indent": true, "has_percent": true},
+        {"key": "positional_attacks", "label": "Positional attacks", "type": "text", "has_percent": true},
+        {"key": "counter_attacks", "label": "Counter-attacks", "type": "text", "has_percent": true},
+        {"key": "set_pieces_attacks", "label": "Set pieces attacks", "type": "text", "has_percent": true},
+        {"key": "corners_attacks", "label": "Corners", "type": "text", "has_percent": true},
+        {"key": "freekick_combinations", "label": "Free-kick combinations", "type": "text", "has_percent": true},
+        {"key": "freekick_shots", "label": "Free-kick shots", "type": "text"}
+      ]
+    },
+    {
+      "id": "possession_breakdown",
+      "title": "Ball in zones 与控球时长",
+      "grouped": true,
+      "fields": [
+        {"key": "possession_own_third", "label": "Ball possession on own third", "type": "text", "has_percent": true},
+        {"key": "possession_central", "label": "Ball possession in central zone", "type": "text", "has_percent": true},
+        {"key": "possession_final_third", "label": "Ball possession on final third", "type": "text", "has_percent": true},
+        {"key": "possessions_open_play", "label": "Possessions from open play", "type": "text"},
+        {"key": "possession_duration_0_10", "label": "Duration 0-10 sec", "type": "text", "indent": true, "has_percent": true},
+        {"key": "possession_duration_10_20", "label": "Duration 10-20 sec", "type": "text", "indent": true, "has_percent": true},
+        {"key": "possession_duration_20_45", "label": "Duration 20-45 sec", "type": "text", "indent": true, "has_percent": true},
+        {"key": "possession_duration_45_plus", "label": "Duration > 45 sec", "type": "text", "indent": true, "has_percent": true}
+      ]
+    },
+    {
+      "id": "lost_balls",
+      "title": "Lost balls / Recovered balls",
+      "grouped": true,
+      "fields": [
+        {"key": "lost_balls_own_half", "label": "Lost balls / in own half", "type": "text"},
+        {"key": "lost_balls_own_half_1h", "label": "1st half", "type": "text", "indent": true},
+        {"key": "lost_balls_own_half_2h", "label": "2nd half", "type": "text", "indent": true},
+        {"key": "ball_recoveries_opp_half", "label": "Ball recoveries / in opp. half", "type": "text"},
+        {"key": "ball_recoveries_opp_half_1h", "label": "1st half", "type": "text", "indent": true},
+        {"key": "ball_recoveries_opp_half_2h", "label": "2nd half", "type": "text", "indent": true}
+      ]
+    },
+    {
+      "id": "pressing",
+      "title": "Pressing",
+      "grouped": true,
+      "fields": [
+        {"key": "pressing_successful", "label": "Pressing / successful", "type": "text", "has_percent": true},
+        {"key": "pressing_successful_1h", "label": "1st half", "type": "text", "indent": true, "has_percent": true},
+        {"key": "pressing_successful_2h", "label": "2nd half", "type": "text", "indent": true, "has_percent": true},
+        {"key": "opponent_build_up", "label": "Opponent's build up", "type": "text"},
+        {"key": "no_pressing", "label": "No pressing", "type": "text", "has_percent": true},
+        {"key": "high_pressing", "label": "High pressing", "type": "text", "has_percent": true},
+        {"key": "low_pressing", "label": "Low pressing", "type": "text", "has_percent": true}
+      ]
+    },
+    {
+      "id": "zone_summary",
+      "title": "中间图辅助文案",
+      "scope": "home_stats",
+      "fields": [
+        {"key": "challenges_zone_home", "label": "Challenges zone home", "type": "text", "has_percent": true, "percent_key": "challenges_zone_home_percent"},
+        {"key": "challenges_zone_neutral", "label": "Challenges zone neutral", "type": "text", "has_percent": true, "percent_key": "challenges_zone_neutral_percent"},
+        {"key": "challenges_zone_away", "label": "Challenges zone away", "type": "text", "has_percent": true, "percent_key": "challenges_zone_away_percent"},
+        {"key": "ball_in_zone_home", "label": "Ball in zone home", "type": "text", "has_percent": true, "percent_key": "ball_in_zone_home_percent"},
+        {"key": "ball_in_zone_neutral", "label": "Ball in zone neutral", "type": "text", "has_percent": true, "percent_key": "ball_in_zone_neutral_percent"},
+        {"key": "ball_in_zone_away", "label": "Ball in zone away", "type": "text", "has_percent": true, "percent_key": "ball_in_zone_away_percent"}
+      ]
+    },
+    {
+      "id": "flank_attacks",
+      "title": "Attacks by flanks",
+      "grouped": true,
+      "fields": [
+        {"key": "flank_left_attacks", "label": "Left flank", "type": "text", "has_percent": true, "percent_key": "flank_left_percent"},
+        {"key": "flank_center_attacks", "label": "Center", "type": "text", "has_percent": true, "percent_key": "flank_center_percent"},
+        {"key": "flank_right_attacks", "label": "Right flank", "type": "text", "has_percent": true, "percent_key": "flank_right_percent"}
+      ]
+    }
+  ]
+}

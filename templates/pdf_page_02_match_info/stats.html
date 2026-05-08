@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ match_name or template_title }}</title>
+    <style>
+    {{ embedded_css }}
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <div class="page">
+            <div class="top-brand">
+                <div class="brand-logo">InStat<sup>®</sup></div>
+                <div class="brand-center">
+                    <div class="scoreline">{{ scoreline }}</div>
+                    <div class="subtitle">{{ subtitle }}</div>
+                </div>
+                <div class="page-number">{{ page_number }}</div>
+            </div>
+
+            <div class="timeline-title">{{ timeline_title }}</div>
+            <div class="editable-asset timeline-image" data-asset-key="timeline_image">
+                {{ timeline_image | safe }}
+            </div>
+
+            <div class="team-section team-home">
+                <div class="team-name">{{ home_team_name }}</div>
+                <pre class="lineup-list">{{ home_lineup }}</pre>
+                <pre class="bench-list">{{ home_bench }}</pre>
+                <div class="editable-asset pitch-image" data-asset-key="home_pitch_image">
+                    {{ home_pitch_image | safe }}
+                </div>
+                <div class="formation-row">
+                    <div class="formation-block">
+                        <div class="formation-title">MATCH START</div>
+                        <div class="editable-asset formation-image" data-asset-key="home_formation_start_image">
+                            {{ home_formation_start_image | safe }}
+                        </div>
+                        <div class="formation-label">{{ home_start_formation }}</div>
+                    </div>
+                    <div class="formation-block">
+                        <div class="formation-title">END OF MATCH</div>
+                        <div class="editable-asset formation-image" data-asset-key="home_formation_end_image">
+                            {{ home_formation_end_image | safe }}
+                        </div>
+                        <div class="formation-label">{{ home_end_formation }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-section team-away">
+                <div class="team-name">{{ away_team_name }}</div>
+                <pre class="lineup-list">{{ away_lineup }}</pre>
+                <pre class="bench-list">{{ away_bench }}</pre>
+                <div class="editable-asset pitch-image" data-asset-key="away_pitch_image">
+                    {{ away_pitch_image | safe }}
+                </div>
+                <div class="formation-row">
+                    <div class="formation-block">
+                        <div class="formation-title">MATCH START</div>
+                        <div class="editable-asset formation-image" data-asset-key="away_formation_start_image">
+                            {{ away_formation_start_image | safe }}
+                        </div>
+                        <div class="formation-label">{{ away_start_formation }}</div>
+                    </div>
+                    <div class="formation-block">
+                        <div class="formation-title">END OF MATCH</div>
+                        <div class="editable-asset formation-image" data-asset-key="away_formation_end_image">
+                            {{ away_formation_end_image | safe }}
+                        </div>
+                        <div class="formation-label">{{ away_end_formation }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

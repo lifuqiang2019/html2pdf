@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>{{ match_name or template_title }}</title><style>{{ embedded_css }}</style></head>
+<body>
+{% macro render_tsv_table(tsv, table_class='') %}
+{% if tsv %}
+{% set lines = tsv.split('\n') %}
+{% set headers = lines[0].split('\t') %}
+<table class="stats-table {{ table_class }}">
+  <thead><tr>{% for cell in headers %}<th>{{ cell }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for row in lines[1:] if row.strip() %}
+    {% set cells = row.split('\t') %}
+    <tr>{% for cell in cells %}<td>{{ cell }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endmacro %}
+<div class="page-shell">
+  <div class="page">
+    <div class="top-brand">
+      <div class="brand-logo">InStat<sup>®</sup></div>
+      <div class="brand-center"><div class="scoreline">{{ scoreline }}</div><div class="subtitle">{{ subtitle }}</div></div>
+      <div class="page-number">{{ page_number }}</div>
+    </div>
+    <div class="layout">
+      <div class="left-stack">
+        <div class="asset large">
+          <div class="table-title">Passes distribution</div>
+          {{ render_tsv_table(passes_distribution_table, 'matrix') }}
+        </div>
+        <div class="asset large">
+          <div class="table-title">Key passes distribution</div>
+          {{ render_tsv_table(key_passes_distribution_table, 'matrix') }}
+        </div>
+      </div>
+      <div class="right-stack">
+        <div class="asset small">
+          <div class="table-title">TOP-5. Frequent combinations</div>
+          {{ render_tsv_table(top5_combinations, 'simple') }}
+        </div>
+        <div class="asset pitch editable-asset" data-asset-key="pitch_image">{{ pitch_image | safe }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

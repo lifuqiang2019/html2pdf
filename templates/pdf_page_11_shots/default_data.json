@@ -1,0 +1,13 @@
+{
+  "template_title": "PDF 第11页 - 射门",
+  "match_name": "TOTTENHAM 2-0 ARSENAL",
+  "scoreline": "TOTTENHAM 2-0 ARSENAL",
+  "subtitle": "SHOTS - TOTTENHAM",
+  "page_number": 11,
+  "shots_table": "Player\tIn the box\tAs is usual\tShots / on target\nSergio Reguilon\t0.73 / 0.40\t55%\t-\nDier\t0.35 / 0.11\t33%\t1 / 0\nAlderweireld\t0.43 / 0.12\t28%\t-\nAurier\t0.75 / 0.23\t33%\t-\nHojbjerg\t0.30 / 0.04\t13%\t1 / 1\nSissoko\t0.17 / 0.00\t0%\t-\nHeung-Min Son\t1.66 / 1.00\t60%\t1 / 1\nLo Celso\t1.31 / 0.56\t43%\t-\nBergwijn\t1.35 / 0.46\t35%\t-\nKane\t3.72 / 1.54\t41%\t3 / 1",
+  "zones_chart": "Zone\tResult\nLeft top\t1 / 1 (100%)\nCenter top\t3 / 1 (33%)\nRight top\t-\nMiddle left\t-\nMiddle center\t1 / 1 (100%)\nMiddle right\t-\nBottom left\t-\nBottom center\t1 / 0 (0%)\nBottom right\t-",
+  "legend_image": "/static/page_templates/pdf_page_11_shots/legend_image.png",
+  "first_half_pitch": "/static/page_templates/pdf_page_11_shots/first_half_pitch.png",
+  "second_half_pitch": "/static/page_templates/pdf_page_11_shots/second_half_pitch.png",
+  "timeline_row": "/static/page_templates/pdf_page_11_shots/timeline_row.png"
+}

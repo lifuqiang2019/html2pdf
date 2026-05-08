@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "PT Sans Narrow", "Arial Narrow", Arial, sans-serif;
+    background: #f7f7f7;
+    color: #111;
+}
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+.page-shell {
+    width: 297mm;
+    height: 210mm;
+    overflow: hidden;
+    background: #f7f7f7;
+}
+
+.page {
+    position: relative;
+    width: 297mm;
+    height: 210mm;
+    padding: 6mm 11mm 8mm 11mm;
+    background: #f7f7f7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.top-brand {
+    position: relative;
+    height: 10mm;
+    border-bottom: 0.3mm solid #444;
+}
+
+.brand-logo {
+    position: absolute;
+    left: 0;
+    top: 0.4mm;
+    color: #00924d;
+    font-size: 8.5mm;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.brand-logo sup {
+    font-size: 3mm;
+    vertical-align: top;
+}
+
+.brand-center {
+    position: absolute;
+    left: 50%;
+    top: 0.2mm;
+    transform: translateX(-50%);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.scoreline {
+    font-size: 3mm;
+    font-weight: 700;
+    letter-spacing: 0.25mm;
+}
+
+.subtitle {
+    margin-top: 0.5mm;
+    font-size: 2mm;
+    letter-spacing: 0.45mm;
+}
+
+.page-number {
+    position: absolute;
+    right: 0;
+    top: 0.5mm;
+    font-size: 2.5mm;
+}
+
+.timeline-title {
+    margin-top: 7mm;
+    margin-left: 0.3mm;
+    font-size: 6mm;
+    font-weight: 700;
+}
+
+.timeline-image {
+    margin-top: 3mm;
+    width: 100%;
+    height: 19mm;
+}
+
+.team-section {
+    position: absolute;
+    top: 49mm;
+    width: 123mm;
+}
+
+.team-home {
+    left: 11mm;
+}
+
+.team-away {
+    right: 11mm;
+}
+
+.team-name {
+    font-size: 6.5mm;
+    font-weight: 700;
+    margin-bottom: 6mm;
+}
+
+.lineup-list,
+.bench-list {
+    position: absolute;
+    left: 0;
+    width: 42mm;
+    white-space: pre-wrap;
+    font-family: "PT Sans Narrow", "Arial Narrow", Arial, sans-serif;
+    font-size: 3.2mm;
+    line-height: 1.52;
+}
+
+.lineup-list {
+    top: 12mm;
+}
+
+.bench-list {
+    top: 98mm;
+}
+
+.pitch-image {
+    position: absolute;
+    left: 49mm;
+    top: 13mm;
+    width: 72mm;
+    height: 107mm;
+}
+
+.formation-row {
+    position: absolute;
+    left: 49mm;
+    top: 127mm;
+    width: 72mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+}
+
+.formation-title {
+    text-align: center;
+    font-size: 1.8mm;
+    letter-spacing: 0.35mm;
+    margin-bottom: 1.5mm;
+}
+
+.formation-image {
+    width: 100%;
+    height: 25mm;
+}
+
+.formation-label {
+    margin-top: 1.8mm;
+    text-align: center;
+    font-size: 2.8mm;
+    font-weight: 700;
+}
+
+.editable-asset .visual-asset,
+.editable-asset .visual-asset-image,
+.editable-asset .visual-asset-placeholder,
+.editable-asset img {
+    width: 100%;
+    height: 100%;
+}
+
+.editable-asset .visual-asset {
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.editable-asset .visual-asset img,
+.editable-asset img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+}
+
+.editable-asset .visual-asset-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.2mm dashed #cbd5e1;
+    background: #f8fafc;
+    color: #94a3b8;
+    font-size: 10pt;
+    text-align: center;
+    padding: 4mm;
+}

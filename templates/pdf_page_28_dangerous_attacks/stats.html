@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>{{ match_name or template_title }}</title><style>{{ embedded_css }}</style></head>
+<body>
+<div class="page-shell">
+  <div class="page">
+    <div class="top-brand">
+      <div class="brand-logo">InStat<sup>®</sup></div>
+      <div class="brand-center"><div class="scoreline">{{ scoreline }}</div><div class="subtitle">{{ subtitle }}</div></div>
+      <div class="page-number">{{ page_number }}</div>
+    </div>
+    <div class="panels-grid">
+      <div class="panel editable-asset" data-asset-key="panel_01">{{ panel_01 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_02">{{ panel_02 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_03">{{ panel_03 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_04">{{ panel_04 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_05">{{ panel_05 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_06">{{ panel_06 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_07">{{ panel_07 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_08">{{ panel_08 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_09">{{ panel_09 | safe }}</div>
+      <div class="panel editable-asset" data-asset-key="panel_10">{{ panel_10 | safe }}</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

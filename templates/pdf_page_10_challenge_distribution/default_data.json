@@ -1,0 +1,10 @@
+{
+  "template_title": "PDF 第10页 - 对抗分布",
+  "match_name": "TOTTENHAM 2-0 ARSENAL",
+  "scoreline": "TOTTENHAM 2-0 ARSENAL",
+  "subtitle": "CHALLENGE DISTRIBUTION",
+  "page_number": 10,
+  "challenges_table": "Player\tLeno\tTierney\tGabriel\tHolding\tBellerin\tXhaka\tPartey\tSaka\tLacazette\tWillian\tAubameyang\tTOTAL\nLloris\t-\t-\t-\t1-0\t-\t-\t-\t-\t-\t-\t-\t1-0\nSergio Reguilon\t-\t-\t-\t-\t2-0\t-\t0-1\t1-1\t2-3\t-\t-\t7-8\nDier\t-\t-\t1-0\t1-0\t-\t-\t-\t-\t2-1\t-\t1-0\t5-1\nAlderweireld\t-\t1-0\t-\t4-0\t-\t-\t1-0\t-\t0-1\t-\t-\t5-2\nAurier\t3-1\t-\t-\t0-1\t1-1\t1-0\t5-3\t-\t-\t-\t-\t10-6\nHojbjerg\t-\t0-2\t1-0\t1-0\t1-0\t-\t0-1\t4-2\t2-0\t1-1\t-\t10-8\nSissoko\t0-1\t-\t-\t0-1\t0-1\t-\t2-0\t2-1\t-\t1-0\t-\t5-4\nSon\t-\t-\t0-2\t2-1\t0-4\t1-1\t-\t1-1\t-\t-\t1-1\t5-10\nLo Celso\t0-1\t-\t-\t-\t-\t3-1\t0-2\t0-1\t1-2\t-\t2-0\t6-7\nBergwijn\t-\t1-4\t0-3\t-\t2-0\t0-2\t0-2\t1-0\t-\t-\t1-0\t6-11\nKane\t-\t3-0\t0-4\t2-1\t0-1\t2-0\t2-2\t-\t0-3\t-\t0-1\t9-12\nDavies\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t1-0",
+  "fouls_table": "Player\tLeno\tTierney\tGabriel\tHolding\tBellerin\tXhaka\tPartey\tSaka\tLacazette\tWillian\tAubameyang\tTOTAL\nLloris\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\nSergio Reguilon\t-\t-\t-\t-\t-\t-\t0-1\t-\t-\t2-0\t-\t2-1\nDier\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\nAlderweireld\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\nAurier\t-\t-\t-\t-\t1-0\t-\t1-0\t-\t-\t-\t-\t1-0\nHojbjerg\t-\t1-0\t-\t0-1\t-\t-\t-\t1-2\t1-0\t-\t-\t3-3\nSissoko\t-\t-\t-\t-\t-\t-\t1-0\t1-1\t-\t-\t-\t2-1\nSon\t-\t-\t-\t-\t-\t0-1\t-\t-\t0-1\t-\t-\t0-2\nLo Celso\t-\t-\t-\t-\t-\t-\t0-1\t1-0\t2-0\t1-0\t-\t4-1\nBergwijn\t-\t0-1\t-\t-\t1-0\t-\t-\t-\t-\t-\t-\t1-1\nKane\t-\t1-0\t-\t-\t-\t0-3\t-\t1-0\t-\t-\t-\t2-3\nDavies\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\nTOTAL\t0-1\t2-0\t0-0\t0-1\t1-4\t0-1\t3-1\t5-4\t4-0\t0-0\t0-0\t15-12",
+  "pitch_image": "/static/page_templates/pdf_page_10_challenge_distribution/pitch_image.png"
+}
