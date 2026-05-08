@@ -109,6 +109,37 @@ def build_visual_image_markup(source, label):
     )
 
 
+def resolve_export_asset_source(source):
+    """导出 PDF 时将 /static/... 资源转换为可离线访问的 data URL"""
+
+    if not source:
+        return source
+
+    source = str(source).strip()
+    if not source.startswith('/static/'):
+        return source
+
+    static_relative_path = source[len('/static/'):]
+    static_file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', static_relative_path)
+
+    if os.path.exists(static_file_path):
+        return file_to_data_url(static_file_path)
+
+    return source
+
+
+def prepare_export_data(data):
+    """复制导出数据并转换静态资源路径，避免 file:// 导出时图片失效"""
+
+    prepared = dict(data)
+    for key, value in list(prepared.items()):
+        if key.endswith('_data'):
+            continue
+        if isinstance(value, str):
+            prepared[key] = resolve_export_asset_source(value)
+    return prepared
+
+
 def resolve_visual_markup(data, field_key, label, fallback_content=''):
     """将上传图片、默认SVG和占位图统一转换为模板可渲染的HTML"""
 
@@ -377,7 +408,7 @@ def api_export_pdf(template_id):
     try:
         from playwright.sync_api import sync_playwright
         
-        data = request.json
+        data = prepare_export_data(request.json or {})
         match_id = data.get('match_id') or infer_default_match_id(os.path.join(TEMPLATES_DIR, template_id))
         export_id = data.get('export_id') or f"{data.get('team_home', 'custom')}_{int(time.time() * 1000)}"
         
